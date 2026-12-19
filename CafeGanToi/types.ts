@@ -20,10 +20,23 @@ export interface CafeWithDistance extends Cafe {
   km?: number | null;
 }
 
+// A table booking submitted from BookingScreen
+export interface Booking {
+  id: string;
+  cafe: Cafe;
+  name: string;
+  phone: string;
+  guests: number;
+  when: string;
+  note: string;
+  remind: boolean;
+}
+
 // Screens inside the stack of the first tab
 export type RootStackParamList = {
   Home: undefined;
   Detail: { cafe: Cafe };
+  Booking: { cafe: Cafe };
 };
 
 // Bottom tabs; the Explore tab holds the stack above
