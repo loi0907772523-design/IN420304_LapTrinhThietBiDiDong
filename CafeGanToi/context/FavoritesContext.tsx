@@ -5,6 +5,7 @@ interface FavoritesContextValue {
   ids: string[];
   toggle: (id: string) => void;
   isFavorite: (id: string) => boolean;
+  clear: () => void;
 }
 
 // Shared state: any screen can read and change the favorites
@@ -17,7 +18,12 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
     setIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   }
 
-  const value = { ids, toggle, isFavorite: (id: string) => ids.includes(id) };
+  const value = {
+    ids,
+    toggle,
+    isFavorite: (id: string) => ids.includes(id),
+    clear: () => setIds([]),
+  };
   return <FavoritesContext.Provider value={value}>{children}</FavoritesContext.Provider>;
 }
 
