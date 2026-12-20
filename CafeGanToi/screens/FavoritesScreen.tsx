@@ -1,6 +1,7 @@
 import { Alert, Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import CafeCard from '../components/CafeCard';
+import SwipeRow from '../components/SwipeRow';
 import { CAFES } from '../data/cafes';
 import { useFavorites } from '../context/FavoritesContext';
 import { colors, space } from '../theme';
@@ -26,21 +27,25 @@ export default function FavoritesScreen({ navigation }: FavoritesProps) {
       contentContainerStyle={{ padding: space.md, gap: space.md, flexGrow: 1 }}
     >
       {favorites.length > 0 && (
-        <Pressable onPress={confirmClear}>
-          <Text style={styles.clear}>Xóa tất cả</Text>
-        </Pressable>
+        <>
+          <Pressable onPress={confirmClear}>
+            <Text style={styles.clear}>Xóa tất cả</Text>
+          </Pressable>
+          <Text style={styles.hint}>Vuốt sang trái để xóa</Text>
+        </>
       )}
       {favorites.length === 0 && (
         <Text style={styles.empty}>Chưa có quán nào. Bấm ♥ ở màn hình Khám phá nhé.</Text>
       )}
       {favorites.map((cafe) => (
-        <CafeCard
-          key={cafe.id}
-          cafe={cafe}
-          liked
-          onToggleLike={() => toggle(cafe.id)}
-          onPress={() => navigation.navigate('Explore', { screen: 'Detail', params: { cafe } })}
-        />
+        <SwipeRow key={cafe.id} onDelete={() => toggle(cafe.id)}>
+          <CafeCard
+            cafe={cafe}
+            liked
+            onToggleLike={() => toggle(cafe.id)}
+            onPress={() => navigation.navigate('Explore', { screen: 'Detail', params: { cafe } })}
+          />
+        </SwipeRow>
       ))}
     </ScrollView>
   );
@@ -49,4 +54,5 @@ export default function FavoritesScreen({ navigation }: FavoritesProps) {
 const styles = StyleSheet.create({
   empty: { textAlign: 'center', color: colors.mute, marginTop: 80, fontSize: 16 },
   clear: { alignSelf: 'flex-end', color: colors.accent, fontWeight: '600' },
+  hint: { color: colors.mute, fontSize: 13 },
 });
